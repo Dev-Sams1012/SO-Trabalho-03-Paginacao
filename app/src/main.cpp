@@ -1,8 +1,10 @@
 #include <algorithm>
+#include <cstddef>
 #include <exception>
 #include <iostream>
 #include <string>
 #include <string_view>
+#include <utility>
 
 #include <ftxui/component/component.hpp>
 #include <ftxui/component/screen_interactive.hpp>
@@ -47,6 +49,11 @@ void executar_interface(Simulacao& simulacao, const ArgumentosExecucao& argument
     });
 
     auto interface = Renderer(botoes, [&] {
+        Elements elementos_botoes;
+        for (std::size_t indice = 0; indice < botoes->ChildCount(); ++indice) {
+            elementos_botoes.push_back(botoes->ChildAt(indice)->Render());
+        }
+
         const auto* referencia = simulacao.referencia_atual();
         std::string referencia_atual = "Referência: —";
         if (referencia) {
@@ -60,7 +67,7 @@ void executar_interface(Simulacao& simulacao, const ArgumentosExecucao& argument
             paragraph("Trace: " + argumentos.caminho_trace.string()),
             text("Progresso: " + std::to_string(simulacao.passo_atual()) + "/" +
                  std::to_string(simulacao.total_passos()) + "   " + referencia_atual),
-            botoes->Render()
+            flexbox(std::move(elementos_botoes), FlexboxConfig().SetGap(1, 0))
         }));
 
         return vbox({

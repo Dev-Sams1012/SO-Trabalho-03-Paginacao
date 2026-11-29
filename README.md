@@ -34,6 +34,8 @@ cmake --build build
 
 O resumo lista as métricas e o conjunto residente por índice de quadro. Um ponto (`.`) indica um quadro vazio no verbose e no resumo.
 
+Para um nome de arquivo que começa com `--`, use `--trace=--amostra.trace` ou `--trace ./--amostra.trace`. As duas formas também funcionam na TUI.
+
 ## Formato do trace
 
 Cada linha de dados contém um número de página inteiro não negativo e, opcionalmente, `R` para leitura ou `W` para escrita. As letras são maiúsculas. Quando o tipo é omitido, o acesso é leitura. Linhas em branco e comentários iniciados por `#` são ignorados.
