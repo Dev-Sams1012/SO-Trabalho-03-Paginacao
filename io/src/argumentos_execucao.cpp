@@ -30,6 +30,7 @@ std::string_view ler_valor(int &indice, int argc, const char *const *argv, std::
     throw std::invalid_argument("Informe um valor para " + std::string(opcao) + ".");
   }
   const std::string_view valor{argv[indice + 1]};
+  // Não consome a próxima opção como se fosse o valor ausente.
   if (valor.empty() || valor.starts_with("--")) {
     throw std::invalid_argument("Informe um valor para " + std::string(opcao) + ".");
   }
@@ -63,6 +64,7 @@ ArgumentosExecucao interpretar_argumentos(int argc, const char *const *argv) {
       if (erro != std::errc{} || final != fim || quantidade_quadros == 0) {
         throw std::invalid_argument("--frames deve ser um inteiro maior ou igual a 1.");
       }
+    // A forma com '=' também aceita caminhos que começam com "--".
     } else if (opcao == "--trace" || opcao.starts_with("--trace=")) {
       verificar_repeticao(!caminho_trace.empty(), "--trace");
       const auto valor = opcao == "--trace" ? ler_valor(indice, argc, argv, opcao)

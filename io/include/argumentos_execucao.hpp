@@ -9,7 +9,7 @@ struct ArgumentosExecucao {
   AlgoritmoSubstituicao algoritmo;
   std::size_t quantidade_quadros;
   std::filesystem::path caminho_trace;
-  bool verbose;
+  bool verbose; // Solicita a impressão de cada passo na CLI.
 };
 
 // Ignora argv[0]. Argumentos inválidos geram std::invalid_argument.

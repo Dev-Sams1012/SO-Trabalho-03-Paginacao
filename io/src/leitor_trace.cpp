@@ -28,6 +28,7 @@ std::vector<ReferenciaPagina> ler_trace(const std::filesystem::path &caminho) {
     ++numero_linha;
     std::istringstream campos(linha);
     std::string pagina;
+    // Linhas vazias e comentários podem ter espaços iniciais.
     if (!(campos >> pagina) || pagina.starts_with('#')) {
       continue;
     }
@@ -39,6 +40,7 @@ std::vector<ReferenciaPagina> ler_trace(const std::filesystem::path &caminho) {
       throw erro_sintaxe(caminho, numero_linha, "Número de página inválido.");
     }
 
+    // Sem o segundo campo, ReferenciaPagina mantém o acesso padrão de leitura.
     std::string acesso;
     if (campos >> acesso) {
       if (acesso == "W") {
@@ -47,6 +49,7 @@ std::vector<ReferenciaPagina> ler_trace(const std::filesystem::path &caminho) {
         throw erro_sintaxe(caminho, numero_linha, "Tipo de acesso inválido. Use R ou W.");
       }
       std::string extra;
+      // Cada linha aceita no máximo página e tipo de acesso.
       if (campos >> extra) {
         throw erro_sintaxe(caminho, numero_linha, "Campos extras após o tipo de acesso.");
       }
@@ -54,6 +57,7 @@ std::vector<ReferenciaPagina> ler_trace(const std::filesystem::path &caminho) {
     referencias.push_back(referencia);
   }
 
+  // EOF é esperado; outras falhas do stream indicam leitura incompleta.
   if (arquivo.bad() || !arquivo.eof()) {
     throw std::runtime_error("Falha ao ler o trace: " + caminho.string());
   }
