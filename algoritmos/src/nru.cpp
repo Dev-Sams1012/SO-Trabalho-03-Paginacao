@@ -2,6 +2,7 @@
 
 namespace {
 unsigned int classe_nru(const Quadro &quadro) {
+  // As classes em ordem crescente são 0: R0/M0, 1: R0/M1, 2: R1/M0 e 3: R1/M1.
   return 2u * quadro.bit_referencia + quadro.bit_modificacao;
 }
 } // namespace
@@ -32,6 +33,7 @@ ResultadoAtualizacaoEstrategia
 NRU::finalizar_referencia(const ContextoSubstituicao &contexto) const {
   ResultadoAtualizacaoEstrategia resultado{};
   const auto total = contexto.estado.referencias_processadas;
+  // NRU zera R após cada quatro referências para renovar a classificação.
   if (total == 0 || total % 4 != 0) {
     return resultado;
   }

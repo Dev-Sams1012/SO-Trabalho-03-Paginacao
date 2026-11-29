@@ -9,6 +9,7 @@ ResultadoEscolhaVitima MFU::escolher_vitima(const ContextoSubstituicao &contexto
     resultado.quadros_examinados.push_back(indice);
     const auto &candidato = quadros[indice];
     const auto &vitima = quadros[resultado.indice_vitima];
+    // Em empate de frequência, mantém a política comum de remover a mais antiga.
     if (candidato.acessos_desde_carga > vitima.acessos_desde_carga ||
         (candidato.acessos_desde_carga == vitima.acessos_desde_carga &&
          candidato.ordem_carregamento < vitima.ordem_carregamento)) {

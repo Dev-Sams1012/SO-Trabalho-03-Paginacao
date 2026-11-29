@@ -2,6 +2,7 @@
 
 ResultadoEscolhaVitima Clock::escolher_vitima(const ContextoSubstituicao &contexto) const {
   const auto &quadros = contexto.estado.quadros;
+  // Simula os resets localmente; o gerenciador aplica os índices retornados.
   std::vector<bool> bits_r;
   bits_r.reserve(quadros.size());
   for (const auto &quadro : quadros) {
