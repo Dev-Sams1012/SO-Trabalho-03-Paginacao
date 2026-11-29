@@ -497,6 +497,15 @@ Antes de implementar os módulos em branches separadas, definir e revisar juntos
 
 Não iniciar módulos dependentes com contratos provisórios. Os headers públicos do `core` devem ser integrados antes do desenvolvimento paralelo.
 
+### Decisões consolidadas na Etapa 2
+
+- O índice do trace começa em 0. O passo apresentado e o tempo lógico de último acesso usam índice + 1. A ordem de carregamento começa em 1.
+- O leitor aceita `R` e `W` maiúsculos. Uma referência sem tipo explícito é uma leitura.
+- A CLI e a TUI fornecem `FabricaAlgoritmos::criar` à montagem de `Simulacao`, que transfere a estratégia criada a `GerenciadorMemoria`.
+- O módulo opcional procura FTXUI 6 instalado e usa `FetchContent` com a versão `v6.1.9` quando necessário. Com `BUILD_TUI=OFF`, a configuração da CLI não passa pelo módulo `app`.
+
+O [documento de arquitetura](arquitetura.md) descreve os modelos e os contratos resultantes.
+
 ---
 
 ## 9. Plano de commits e divisão da dupla
