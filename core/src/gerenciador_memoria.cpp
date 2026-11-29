@@ -16,6 +16,7 @@ GerenciadorMemoria::GerenciadorMemoria(std::size_t quantidade_quadros,
 const EstadoMemoria &GerenciadorMemoria::estado() const { return estado_; }
 
 void GerenciadorMemoria::restaurar_estado(EstadoMemoria estado) {
+  // Um snapshot de outra configuração não pode ser aplicado a este gerenciador.
   if (estado.quadros.size() != estado_.quadros.size()) {
     throw std::invalid_argument("O snapshot possui uma quantidade de quadros diferente.");
   }

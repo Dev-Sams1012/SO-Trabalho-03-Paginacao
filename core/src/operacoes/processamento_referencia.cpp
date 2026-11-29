@@ -22,6 +22,7 @@ GerenciadorMemoria::processar_referencia(std::span<const ReferenciaPagina> refer
   ++estatisticas.total_referencias;
   estado_.referencias_processadas = resultado.passo;
 
+  // A estratégia vê também o passo corrente, inclusive ao decidir o reset do NRU.
   const ContextoSubstituicao contexto{estado_, referencias, indice_referencia};
   const auto pagina = std::optional{resultado.referencia.pagina};
 
