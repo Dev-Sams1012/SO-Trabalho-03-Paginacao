@@ -128,8 +128,7 @@ ResultadoPasso
 4. A estratégia recebe a chamada de finalização, inclusive após acertos. O
    gerenciador devolve o resultado do passo.
 
-Se ocorrer uma exceção durante o passo, o gerenciador desfaz as alterações já
-feitas e relança o erro: o passo é aplicado por inteiro ou não é aplicado.
+Se ocorrer uma exceção durante o passo, a Simulacao restaura o snapshot salvo antes dele e relança o erro: o passo é aplicado por inteiro ou não é aplicado.
 
 A taxa de faltas é calculada a partir do total de referências e faltas; antes
 do primeiro acesso, seu valor é zero.

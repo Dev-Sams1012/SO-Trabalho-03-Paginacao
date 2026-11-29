@@ -24,8 +24,8 @@ bool Simulacao::avancar() {
   try {
     resultado = gerenciador_.processar_referencia(referencias_, indice);
   } catch (...) {
-    // O gerenciador reverte o passo em caso de falha.
-    (void)historico_.retirar_ultimo_passo();
+    // Restaura o snapshot salvo antes do passo, desfazendo alterações parciais.
+    gerenciador_.restaurar_estado(*historico_.retirar_ultimo_passo());
     throw;
   }
   return true;
