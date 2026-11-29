@@ -4,6 +4,5 @@
 
 class MFU final : public IEstrategiaSubstituicao {
 public:
-    [[nodiscard]] ResultadoEscolhaVitima escolher_vitima(
-        const ContextoSubstituicao& contexto) const override;
+  ResultadoEscolhaVitima escolher_vitima(const ContextoSubstituicao &contexto) const override;
 };

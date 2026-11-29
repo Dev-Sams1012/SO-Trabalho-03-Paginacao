@@ -4,4 +4,4 @@
 
 struct EstatisticasPaginacao;
 
-[[nodiscard]] ftxui::Element renderizar_estatisticas(const EstatisticasPaginacao& estatisticas);
+ftxui::Element renderizar_estatisticas(const EstatisticasPaginacao &estatisticas);

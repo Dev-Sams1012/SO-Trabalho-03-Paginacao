@@ -5,5 +5,4 @@
 struct EstadoMemoria;
 struct ResultadoPasso;
 
-[[nodiscard]] ftxui::Element renderizar_frames(const EstadoMemoria& estado,
-                                               const ResultadoPasso* passo);
+ftxui::Element renderizar_frames(const EstadoMemoria &estado, const ResultadoPasso *passo);

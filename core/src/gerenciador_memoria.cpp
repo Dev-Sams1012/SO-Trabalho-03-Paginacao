@@ -3,35 +3,33 @@
 #include <stdexcept>
 #include <utility>
 
-GerenciadorMemoria::GerenciadorMemoria(
-    std::size_t quantidade_quadros, std::unique_ptr<IEstrategiaSubstituicao> estrategia)
+GerenciadorMemoria::GerenciadorMemoria(std::size_t quantidade_quadros,
+                                       std::unique_ptr<IEstrategiaSubstituicao> estrategia)
     : estrategia_(std::move(estrategia)) {
-    if (quantidade_quadros == 0 || !estrategia_) {
-        throw std::invalid_argument("Informe pelo menos um quadro e uma estratégia válida.");
-    }
+  if (quantidade_quadros == 0 || !estrategia_) {
+    throw std::invalid_argument("Informe pelo menos um quadro e uma estratégia válida.");
+  }
 
-    estado_.quadros.resize(quantidade_quadros);
+  estado_.quadros.resize(quantidade_quadros);
 }
 
-const EstadoMemoria& GerenciadorMemoria::estado() const {
-    return estado_;
-}
+const EstadoMemoria &GerenciadorMemoria::estado() const { return estado_; }
 
 void GerenciadorMemoria::restaurar_estado(EstadoMemoria estado) {
-    if (estado.quadros.size() != estado_.quadros.size()) {
-        throw std::invalid_argument("O snapshot possui uma quantidade de quadros diferente.");
-    }
+  if (estado.quadros.size() != estado_.quadros.size()) {
+    throw std::invalid_argument("O snapshot possui uma quantidade de quadros diferente.");
+  }
 
-    estado_ = std::move(estado);
+  estado_ = std::move(estado);
 }
 
 std::vector<std::optional<std::size_t>> GerenciadorMemoria::conjunto_residente() const {
-    std::vector<std::optional<std::size_t>> paginas;
-    paginas.reserve(estado_.quadros.size());
+  std::vector<std::optional<std::size_t>> paginas;
+  paginas.reserve(estado_.quadros.size());
 
-    for (const auto& quadro : estado_.quadros) {
-        paginas.push_back(quadro.pagina);
-    }
+  for (const auto &quadro : estado_.quadros) {
+    paginas.push_back(quadro.pagina);
+  }
 
-    return paginas;
+  return paginas;
 }

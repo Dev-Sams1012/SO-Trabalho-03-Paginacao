@@ -4,5 +4,5 @@
 
 struct ResultadoPasso;
 
-[[nodiscard]] ftxui::Element renderizar_destaques(const ResultadoPasso* passo);
-[[nodiscard]] ftxui::Decorator destaque_do_resultado(bool acerto);
+ftxui::Element renderizar_destaques(const ResultadoPasso *passo);
+ftxui::Decorator destaque_do_resultado(bool acerto);

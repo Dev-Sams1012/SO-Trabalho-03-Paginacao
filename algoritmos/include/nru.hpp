@@ -4,9 +4,8 @@
 
 class NRU final : public IEstrategiaSubstituicao {
 public:
-    [[nodiscard]] ResultadoEscolhaVitima escolher_vitima(
-        const ContextoSubstituicao& contexto) const override;
+  ResultadoEscolhaVitima escolher_vitima(const ContextoSubstituicao &contexto) const override;
 
-    [[nodiscard]] ResultadoAtualizacaoEstrategia finalizar_referencia(
-        const ContextoSubstituicao& contexto) const override;
+  ResultadoAtualizacaoEstrategia
+  finalizar_referencia(const ContextoSubstituicao &contexto) const override;
 };
