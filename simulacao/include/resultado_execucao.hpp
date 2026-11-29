@@ -8,5 +8,6 @@
 
 struct ResultadoExecucao {
   EstatisticasPaginacao estatisticas;
+  // Mantém a ordem dos quadros; std::nullopt representa um quadro livre.
   std::vector<std::optional<std::size_t>> conjunto_residente;
 };

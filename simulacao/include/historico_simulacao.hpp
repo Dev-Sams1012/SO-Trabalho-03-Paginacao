@@ -10,6 +10,7 @@ class HistoricoSimulacao {
 public:
   // Guarda o estado antes do passo e retorna o espaço para seu resultado.
   ResultadoPasso &registrar_estado_anterior(const EstadoMemoria &estado);
+  // Remove o último registro e devolve o snapshot necessário para restaurá-lo.
   std::optional<EstadoMemoria> retirar_ultimo_passo();
   const ResultadoPasso *ultimo_resultado() const;
   void limpar();
@@ -20,5 +21,6 @@ private:
     ResultadoPasso resultado;
   };
 
+  // Cada entrada corresponde a um passo executado e pode ser desfeita.
   std::vector<Passo> passos_;
 };

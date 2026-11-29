@@ -13,6 +13,7 @@ class Simulacao {
 public:
   using CriarEstrategia = std::unique_ptr<IEstrategiaSubstituicao> (*)(AlgoritmoSubstituicao);
 
+  // Recebe a fábrica para não depender de implementações concretas de algoritmos.
   Simulacao(std::size_t quantidade_quadros,
             AlgoritmoSubstituicao algoritmo,
             std::vector<ReferenciaPagina> referencias,
@@ -21,6 +22,7 @@ public:
   bool avancar();
   bool voltar();
   void reiniciar();
+  // Avança até o fim e retorna as métricas e o conjunto residente final.
   ResultadoExecucao executar_tudo();
 
   const EstadoMemoria &estado() const;
@@ -36,6 +38,6 @@ public:
 private:
   std::vector<ReferenciaPagina> referencias_;
   GerenciadorMemoria gerenciador_;
-  EstadoMemoria estado_inicial_;
+  EstadoMemoria estado_inicial_; // Base para reiniciar a navegação.
   HistoricoSimulacao historico_;
 };

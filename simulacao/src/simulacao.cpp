@@ -20,6 +20,7 @@ bool Simulacao::avancar() {
     return false;
   }
 
+  // Registra o estado antes da execução para suportar voltar e falha atômica.
   auto &resultado = historico_.registrar_estado_anterior(estado());
   try {
     resultado = gerenciador_.processar_referencia(referencias_, indice);
