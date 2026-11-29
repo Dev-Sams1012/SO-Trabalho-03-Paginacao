@@ -60,9 +60,14 @@ ArgumentosExecucao interpretar_argumentos(int argc, const char* const* argv) {
             if (erro != std::errc{} || final != fim || quantidade_quadros == 0) {
                 throw std::invalid_argument("--frames deve ser um inteiro maior ou igual a 1.");
             }
-        } else if (opcao == "--trace") {
-            verificar_repeticao(!caminho_trace.empty(), opcao);
-            caminho_trace = ler_valor(indice, argc, argv, opcao);
+        } else if (opcao == "--trace" || opcao.starts_with("--trace=")) {
+            verificar_repeticao(!caminho_trace.empty(), "--trace");
+            const auto valor = opcao == "--trace" ? ler_valor(indice, argc, argv, opcao)
+                                                 : opcao.substr(std::string_view{"--trace="}.size());
+            if (valor.empty()) {
+                throw std::invalid_argument("Informe um valor para --trace.");
+            }
+            caminho_trace = valor;
         } else if (opcao == "--verbose") {
             verificar_repeticao(verbose, opcao);
             verbose = true;
