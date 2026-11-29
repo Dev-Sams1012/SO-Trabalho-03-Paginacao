@@ -1,5 +1,7 @@
 #include "nru.hpp"
 
+#include "selecao_comum.hpp"
+
 namespace {
 unsigned int classe_nru(const Quadro &quadro) {
   // As classes em ordem crescente são 0: R0/M0, 1: R0/M1, 2: R1/M0 e 3: R1/M1.
@@ -8,24 +10,19 @@ unsigned int classe_nru(const Quadro &quadro) {
 } // namespace
 
 ResultadoEscolhaVitima NRU::escolher_vitima(const ContextoSubstituicao &contexto) const {
-  const auto &quadros = contexto.estado.quadros;
-  ResultadoEscolhaVitima resultado{};
-  resultado.quadros_examinados.reserve(quadros.size());
-  auto classe_vitima = classe_nru(quadros.front());
+  // Fase de seleção: escolhe a menor classe R/M e desempata pela carga mais antiga.
+  auto resultado = algoritmos::detalhes::selecionar_melhor_quadro(
+      contexto, [](const Quadro &candidato, const Quadro &vitima) {
+        const auto classe_candidata = classe_nru(candidato);
+        const auto classe_atual = classe_nru(vitima);
+        return classe_candidata < classe_atual ||
+               (classe_candidata == classe_atual &&
+                candidato.ordem_carregamento < vitima.ordem_carregamento);
+      });
 
-  for (std::size_t indice = 0; indice < quadros.size(); ++indice) {
-    resultado.quadros_examinados.push_back(indice);
-    const auto &candidato = quadros[indice];
-    const auto classe = classe_nru(candidato);
-    if (classe < classe_vitima ||
-        (classe == classe_vitima &&
-         candidato.ordem_carregamento < quadros[resultado.indice_vitima].ordem_carregamento)) {
-      resultado.indice_vitima = indice;
-      classe_vitima = classe;
-    }
-  }
-
-  resultado.classe_nru_vitima = classe_vitima;
+  // Fase de registro: guarda a classe da vítima para exibição.
+  const auto &vitima = contexto.estado.quadros[resultado.indice_vitima];
+  resultado.classe_nru_vitima = classe_nru(vitima);
   return resultado;
 }
 
@@ -33,11 +30,12 @@ ResultadoAtualizacaoEstrategia
 NRU::finalizar_referencia(const ContextoSubstituicao &contexto) const {
   ResultadoAtualizacaoEstrategia resultado{};
   const auto total = contexto.estado.referencias_processadas;
-  // NRU zera R após cada quatro referências para renovar a classificação.
+  // Fase de agendamento: solicita o reset periódico de R após cada quatro referências.
   if (total == 0 || total % 4 != 0) {
     return resultado;
   }
 
+  // Fase de atualização: solicita zerar R dos quadros ocupados; M é preservado.
   const auto &quadros = contexto.estado.quadros;
   for (std::size_t indice = 0; indice < quadros.size(); ++indice) {
     if (quadros[indice].pagina && quadros[indice].bit_referencia) {
