@@ -1,2 +1,6 @@
-add_library(core INTERFACE)
-target_include_directories(core INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+add_library(core STATIC
+    src/gerenciador_memoria.cpp
+    src/operacoes/processamento_referencia.cpp
+    src/operacoes/calculo_estatisticas.cpp
+)
+target_include_directories(core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
