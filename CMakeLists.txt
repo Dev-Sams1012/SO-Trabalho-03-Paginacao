@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(BUILD_TUI "Habilitar o alvo da interface de terminal" OFF)
+option(BUILD_TUI "Habilitar o alvo da interface de terminal" ON)
 
 if(MSVC)
     add_compile_options(/W4)
