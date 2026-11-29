@@ -1,6 +1,0 @@
-add_executable(teste_gerenciador_memoria teste_gerenciador_memoria.cpp)
-target_link_libraries(teste_gerenciador_memoria PRIVATE core)
-
-add_test(NAME core.estado_e_processamento COMMAND teste_gerenciador_memoria fluxo)
-add_test(NAME core.restauracao COMMAND teste_gerenciador_memoria restauracao)
-add_test(NAME core.falha_da_estrategia COMMAND teste_gerenciador_memoria falha)

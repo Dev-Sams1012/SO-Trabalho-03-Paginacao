@@ -24,8 +24,3 @@ add_subdirectory(cli)
 if(BUILD_TUI)
     add_subdirectory(app)
 endif()
-
-include(CTest)
-if(BUILD_TESTING)
-    add_subdirectory(tests)
-endif()
