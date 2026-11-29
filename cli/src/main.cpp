@@ -75,6 +75,7 @@ void imprimir_resumo(AlgoritmoSubstituicao algoritmo, const ResultadoExecucao &r
   for (std::size_t indice = 0; indice < resultado.conjunto_residente.size(); ++indice) {
     const auto quadro = std::to_string(indice);
     const auto pagina = formatar_pagina(resultado.conjunto_residente[indice]);
+    // Alinha os índices e valores mesmo quando seus comprimentos diferem.
     const auto largura = static_cast<int>(std::max(quadro.size(), pagina.size()));
     indices << "   " << std::setw(largura) << quadro;
     paginas << "   " << std::setw(largura) << pagina;
@@ -85,6 +86,7 @@ void imprimir_resumo(AlgoritmoSubstituicao algoritmo, const ResultadoExecucao &r
 
 int main(int argc, char **argv) {
   try {
+    // A entrada é convertida em dados tipados antes de montar a simulação comum.
     const auto argumentos = interpretar_argumentos(argc, argv);
     Simulacao simulacao(argumentos.quantidade_quadros,
                         argumentos.algoritmo,
