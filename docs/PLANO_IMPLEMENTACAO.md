@@ -2,7 +2,7 @@
 
 > Plano de trabalho para desenvolvimento em dupla. A proposta reaproveita a organização modular, a direção das dependências e as decisões arquiteturais do simulador de alocação de memória, adaptando-as ao problema de paginação. As etapas paralelas dependem de contratos definidos previamente para reduzir conflitos de integração.
 
-**Repositório:** a definir  
+**Repositório:** [Dev-Sams1012/SO-Trabalho-03-Paginacao](https://github.com/Dev-Sams1012/SO-Trabalho-03-Paginacao)\
 **Referência arquitetural:** [SO-Trabalho-02-Alocacao-de-Memoria](https://github.com/Dev-Sams1012/SO-Trabalho-02-Alocacao-de-Memoria)  
 **Linguagem proposta:** C++23  
 **Build:** CMake  
@@ -41,7 +41,7 @@ O repositório de paginação é considerado novo; portanto, o plano parte de um
 A estrutura segue a divisão do projeto de alocação: `core`, módulo de estratégias, `io`, `simulacao`, `cli` e `app`. O módulo `alocadores` passa a ser `algoritmos`, pois sua responsabilidade será escolher a página vítima, e não localizar buracos de memória.
 
 ```text
-SO-Trabalho-Paginacao/
+SO-Trabalho-03-Paginacao/
 ├── CMakeLists.txt
 ├── README.md
 ├── .clangd
