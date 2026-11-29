@@ -1,44 +1,105 @@
-# SO-Trabalho-03-Paginacao
+# Simulador de Substituição de Páginas
 
-Simulador de substituição de páginas para a disciplina de Sistemas Operacionais. O programa lê uma sequência de acessos à memória e calcula faltas de página, taxa de faltas, evicções, escritas em disco e as páginas residentes ao final. A CLI é a interface principal. A interface de terminal interativa é um bônus.
+Trabalho 03 de Sistemas Operacionais: um simulador de paginação que processa
+referências a páginas usando diferentes algoritmos de substituição. O projeto
+tem duas interfaces:
 
-| Identificador | Algoritmo |
-| --- | --- |
-| `fifo` | FIFO, remove a página carregada há mais tempo |
-| `lru` | LRU, remove a página usada há mais tempo |
-| `opt` | Ótimo, remove a página cujo próximo uso está mais distante ou que não voltará a ser usada |
-| `clock` | Segunda Chance/Clock, faz uma varredura circular usando o bit R |
-| `nru` | NRU, escolhe pela menor classe definida pelos bits R e M |
-| `lfu` | LFU, remove a página com menos acessos desde a carga |
-| `mfu` | MFU, remove a página com mais acessos desde a carga |
+- **CLI** (`pager`): executa a simulação e mostra as métricas no terminal;
+- **TUI** (`pager_tui`): acompanha a simulação passo a passo em uma interface de
+  terminal feita com [FTXUI](https://github.com/ArthurSonzogni/FTXUI).
 
-## Compilar e executar a CLI
+**Equipe:**
+- Jonathan Duarte Uchoa
+- Samuel Augusto de Abreu
 
-Requisitos: CMake 3.20 ou mais recente, compilador e biblioteca padrão com suporte a C++23 e uma ferramenta de build compatível com o gerador do CMake, como GNU Make. Os comandos abaixo usam os caminhos gerados em Linux. Foram verificados com GCC 14.2 e CMake 3.31.10.
+## Funcionalidades
 
-Execute na raiz do repositório. Com `BUILD_TUI=OFF`, o CMake compila a CLI sem procurar ou baixar FTXUI.
+- Algoritmos **FIFO**, **LRU**, **Ótimo**, **Clock/Segunda Chance**, **NRU**,
+  **LFU** e **MFU**.
+- Referências de leitura e escrita; escritas em páginas removidas são
+  contabilizadas como escritas em disco.
+- Métricas de faltas de página, taxa de faltas, evicções e escritas em disco,
+  além do conjunto residente final.
+- Modo detalhado na CLI, com o estado dos quadros e o resultado de cada
+  referência.
+- Na TUI:
+  - visualização da referência atual, dos quadros e dos detalhes da
+    substituição;
+  - navegação para avançar, voltar, executar toda a simulação e reiniciar;
+  - métricas atualizadas durante a simulação.
 
-```sh
-cmake -S . -B build -DBUILD_TUI=OFF
+## Dependências
+
+- Compilador e biblioteca padrão com suporte a **C++23**.
+- **CMake 3.20+**.
+- **FTXUI 6**. Se não houver uma instalação compatível, o CMake baixa a versão
+  `v6.1.9` durante a configuração; nesse caso, é necessário ter `git` e acesso
+  ao GitHub.
+
+## Compilação
+
+Execute os comandos na raiz do repositório. A configuração padrão compila a CLI
+e a TUI na mesma pasta `build`.
+
+> Na primeira configuração, o CMake pode baixar o FTXUI com `FetchContent`.
+> Esse processo requer acesso ao GitHub e pode levar alguns minutos.
+
+```bash
+cmake -S . -B build
 cmake --build build
+```
+
+Os executáveis ficam em:
+
+| Interface | Caminho |
+|---|---|
+| CLI | `build/cli/pager` |
+| TUI | `build/app/pager_tui` |
+
+## Executando a CLI
+
+Informe o algoritmo, a quantidade de quadros e o arquivo de trace:
+
+```bash
 ./build/cli/pager --algo lru --frames 3 --trace traces/silberschatz2001.trace
+```
+
+Para mostrar também o resultado de cada acesso, use `--verbose`:
+
+```bash
 ./build/cli/pager --algo lru --frames 3 --trace traces/silberschatz2001.trace --verbose
 ```
 
-| Argumento | Descrição |
-| --- | --- |
-| `--algo` | Identificador obrigatório da tabela acima. |
-| `--frames` | Quantidade obrigatória de quadros, um inteiro maior ou igual a 1. |
-| `--trace` | Caminho obrigatório para o arquivo de referências. |
-| `--verbose` | Opção da CLI que exibe uma linha por acesso, com passo, referência, quadros após o acesso e acerto ou falta. Indica a vítima e a escrita em disco quando ocorrem. |
+| Opção | Descrição |
+|---|---|
+| `--algo` | Algoritmo: `fifo`, `lru`, `opt`, `clock`, `nru`, `lfu` ou `mfu`. |
+| `--frames` | Quantidade de quadros, um inteiro maior ou igual a 1. |
+| `--trace` | Caminho para o arquivo de referências. |
+| `--verbose` | Exibe uma linha por referência, incluindo os quadros após o acesso, acerto ou falta, eventual página removida e se houve escrita em disco. |
 
-O resumo lista as métricas e o conjunto residente por índice de quadro. Um ponto (`.`) indica um quadro vazio no verbose e no resumo.
+No resumo, um ponto (`.`) indica um quadro vazio.
 
-Para um nome de arquivo que começa com `--`, use `--trace=--amostra.trace` ou `--trace ./--amostra.trace`. As duas formas também funcionam na TUI.
+## Executando a TUI
 
-## Formato do trace
+```bash
+./build/app/pager_tui --algo lru --frames 3 --trace traces/silberschatz2001.trace
+```
 
-Cada linha de dados contém um número de página inteiro não negativo e, opcionalmente, `R` para leitura ou `W` para escrita. As letras são maiúsculas. Quando o tipo é omitido, o acesso é leitura. Linhas em branco e comentários iniciados por `#` são ignorados.
+| Controle | O que faz |
+|---|---|
+| Avançar (`a`) | Processa a próxima referência. |
+| Voltar (`v`) | Retorna ao estado do passo anterior. |
+| Executar tudo (`t`) | Processa o trace até o fim. |
+| Reiniciar (`r`) | Retorna ao estado inicial. |
+| `PgUp` / `PgDn` | Rola a tela. |
+| `q` | Sai da interface. |
+
+## Formato dos traces
+
+Cada linha de dados contém um número de página inteiro não negativo e,
+opcionalmente, `R` para leitura ou `W` para escrita, em letras maiúsculas. Quando o tipo é omitido, o
+acesso é de leitura. Linhas em branco e comentários iniciados por `#` são
+ignorados.
 
 ```text
 # Exemplo
@@ -47,22 +108,27 @@ Cada linha de dados contém um número de página inteiro não negativo e, opcio
 1 W
 ```
 
-Os três arquivos oficiais do enunciado estão em [traces/](traces/): [Silberschatz](traces/silberschatz2001.trace), [Belady](traces/belady.trace) e [acessos de escrita](traces/escritas.trace). O programa também aceita outros arquivos no mesmo formato.
+Os traces incluídos estão em [`traces/`](traces/):
 
-## Bônus: interface de terminal
+| Arquivo | Descrição |
+|---|---|
+| [`silberschatz2001.trace`](traces/silberschatz2001.trace) | Sequência de referências de Silberschatz. |
+| [`belady.trace`](traces/belady.trace) | Sequência de referências de Belady. |
+| [`escritas.trace`](traces/escritas.trace) | Exemplo com acessos de escrita. |
 
-Com `BUILD_TUI=ON`, o CMake procura uma instalação compatível com FTXUI 6. Se precisar baixar o código da versão `v6.1.9`, o build requer Git e acesso ao GitHub.
+## Organização do código
 
-```sh
-cmake -S . -B build-tui -DBUILD_TUI=ON
-cmake --build build-tui --target pager_tui
-./build-tui/app/pager_tui --algo lru --frames 3 --trace traces/silberschatz2001.trace
+```text
+core/        estado da memória, modelos, resultados e métricas
+algoritmos/  estratégias de substituição e fábrica de algoritmos
+io/          argumentos da execução e leitura de traces
+simulacao/   execução passo a passo e histórico da simulação
+cli/         interface de linha de comando
+app/         interface de terminal com FTXUI
+traces/      traces de exemplo
+docs/        documentação do projeto
 ```
 
-A tela mostra a referência atual, os quadros, os detalhes da substituição e as métricas. Use os botões ou os atalhos `a` para avançar, `v` para voltar, `t` para executar tudo e `r` para reiniciar. Use `PgUp` e `PgDn` para rolar a tela e `q` para sair.
-
-## Documentação
-
-- [Arquitetura e decisões de implementação](docs/arquitetura.md)
-- [Resultados e reprodução dos experimentos](docs/analise_experimentos.md)
-- [Plano de implementação](docs/PLANO_IMPLEMENTACAO.md)
+Mais detalhes sobre a arquitetura e as decisões de implementação estão em
+[`docs/arquitetura.md`](docs/arquitetura.md). Os resultados dos experimentos
+estão em [`docs/analise_experimentos.md`](docs/analise_experimentos.md).

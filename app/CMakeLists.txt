@@ -25,4 +25,4 @@ target_include_directories(visualizacao PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl
 target_link_libraries(visualizacao PUBLIC simulacao ftxui::dom)
 
 add_executable(pager_tui src/main.cpp)
-target_link_libraries(pager_tui PRIVATE visualizacao io ftxui::component)
+target_link_libraries(pager_tui PRIVATE visualizacao simulacao io algoritmos ftxui::component)
