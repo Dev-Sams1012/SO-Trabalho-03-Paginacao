@@ -43,6 +43,7 @@ ftxui::Element renderizar_destaques(const ResultadoPasso *passo) {
     detalhes.push_back(text("Escrita em disco") | color(Color::RedLight));
   }
 
+  // Detalhes de busca e desempate só existem quando todos os quadros estavam ocupados.
   if (passo->escolha_vitima) {
     const auto &escolha = *passo->escolha_vitima;
     detalhes.push_back(listar_quadros("Frames examinados:", escolha.quadros_examinados));

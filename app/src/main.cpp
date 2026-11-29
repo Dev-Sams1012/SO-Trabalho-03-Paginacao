@@ -42,6 +42,7 @@ void executar_interface(Simulacao &simulacao, const ArgumentosExecucao &argument
   auto tela = ScreenInteractive::Fullscreen();
   Element conteudo_renderizado;
   Box area_visivel{};
+  // A linha focada persiste entre redesenhos para preservar a posição da rolagem.
   int linha_foco = 0;
   const auto avancar = [&simulacao] { simulacao.avancar(); };
   const auto voltar = [&simulacao] { simulacao.voltar(); };
@@ -92,6 +93,7 @@ void executar_interface(Simulacao &simulacao, const ArgumentosExecucao &argument
     } else if (evento == Event::PageUp || evento == Event::PageDown) {
       const int altura_visivel = area_visivel.y_max - area_visivel.y_min + 1;
       const int ultima_linha = conteudo_renderizado->requirement().min_y - 1;
+      // Desloca metade da área visível e limita o foco às linhas existentes.
       const int deslocamento = std::max(1, altura_visivel / 2);
       const int direcao = evento == Event::PageDown ? 1 : -1;
       linha_foco = std::clamp(linha_foco + direcao * deslocamento, 0, std::max(0, ultima_linha));
